@@ -133,4 +133,4 @@ The operand in this case specifies a memory address.
 | ---------------- | ------------------ | ------------------- | -------- |
 | NOP | - | - | Does nothing except let the `PP` increment. |
 | HALT | - | - | Halts the machine. |
-| EXTI | source | - | Selects the active machine extension, `0` for no extension. |
+| EXTI | source | - | Selects the active machine extension. |
