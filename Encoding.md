@@ -1,8 +1,8 @@
 # ASM-19 Instructions Encoding
 
-The instructions in the ASM-19 machine are stored with a specific binary format inside the machine's 128KB memory.
+The instructions in the ASM-19 machine are stored with a specific binary format inside the machine's 64KiB memory.
 
-> Please remember that ASM-19's memory has the width of 16-bit unlike most of computers memories.
+> Please remember that ASM-19's memory has the width of 16-bits, unlike most computers memories. This means a byte contains twice the number of bits as compared to a typical machine.
 
 ## Instructions length and format
 
@@ -18,7 +18,7 @@ Instructions vary in their length, some instructions take 1 address to be encode
 
 | Address `PP+0`     | Address `PP+1` |
 | ------------------ | -------------- |
-| Instruction opcode | Operand 1/2    |
+| Instruction opcode | Operand 1 or 2 |
 
 ### 1 Address long instructions
 
@@ -28,11 +28,11 @@ Instructions vary in their length, some instructions take 1 address to be encode
 
 ## Instructions opcodes
 
-The instruction type, length, and arguments type are determind by what's called the `Instruction Opcode`.
+The instruction type, length, and arguments type are determined by what's called the `Instruction Opcode`.
 
 The opcode is a 16-bit value, an ID between `0` and `65535` (`65536` opcodes).
 
-- Instructions that take no operands needs only 1 opcode.
+- Instructions that take no operands need only 1 opcode.
 - Instructions that take 1 operand need 10 opcodes.
 - Instructions that take 2 operands need 90 opcodes.
 
@@ -94,6 +94,7 @@ The opcode is a 16-bit value, an ID between `0` and `65535` (`65536` opcodes).
 Opcodes from `0x06ED` to `0xEFFF` are RESERVED, and act as the **HALT** instruction!
 
 Opcodes from `0xF000` to `0xFFFF` are for usage by extensions, if no extension is active, then they act as the **HALT** instruction!
+<br><ol>* This feature is not implemented in this library.</ol>
 
 
 ## Operand types
@@ -132,13 +133,13 @@ If operand 1 type is `8` or `9`, then the next address after the opcode contains
 
 If operand 2 type is `8` then the next address after the opcode (and after operand 1 if it was `8` or `9`) contains the operand value.
 
-So if both operand 1 and operand 2 had the type `8` or higher, then the instruction is 3 addresses long.
+So if both operand 1 and operand 2 have the type `8` or higher, then the instruction is 3 addresses long.
 
-And if 1 of them had the type `8` or higher, then the instruction is 2 addresses long.
+And if one of them have the type `8` or higher, then the instruction is 2 addresses long.
 
 Otherwise the instruction is 1 address long.
 
-## Operands values in seperate addresses
+## Operands values in separate addresses
 
 ### Literal value
 
@@ -150,9 +151,9 @@ Number the bits from the right to the left, by number from 1 to 16.
 
 #### Memory references with 1 register
 
-The 4th bit must be `0`, which tells this reference has only 1 register
+The 4th bit will be `0`, which indicates that this reference has only 1 register
 
-- Bits `1 -> 3` are the register ID, they represent an operand type for the same register (A number between `0` and `7`).
+- Bits `1 -> 3` are the register ID. They represent an operand type for the same register (A number between `0` and `7`).
 - Bits `5 -> 16` represent a 12-bit signed integer, which is the offset value.
 
 #### Memory references with 2 registers
@@ -161,5 +162,5 @@ The 4th bit must be `1`, which tells this reference has 2 registers
 
 - Bits `1 -> 3` are the first register ID, they represent an operand for the same register (A number between `0` and `7`).
 - Bits `5 -> 7` are the second register ID, they represent an operand for the same register (A number between `0` and `7`).
-- Bit `8`: If `0`, then the 2 registers are summed. If `1`, then the second register is substracted from the first register `reg1 - reg2`.
+- Bit `8`: If `0`, then the 2 registers are summed. If `1`, then the second register is subtracted from the first register `reg1 - reg2`.
 - Bits `8 -> 16` represent a 8-bit signed integer, which is the offset value.
