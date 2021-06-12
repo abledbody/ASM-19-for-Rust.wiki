@@ -1,22 +1,22 @@
 # ASM-19 Machine Behavior
 
-The ASM-19 machine reads the binary encoded instructions from the memory.
+The ASM-19 machine reads binary encoded instructions from memory.
 
-At each cycle the instruction at the location stored in the `PP` register is executed.
+During each clock cycle the instruction at the location stored in the `PP` register is executed.
 
 All instructions (except `JMP, CALL, JG, JNG, JL, JNL, JE, JNE`) increase the `PP` register by the length of the instruction after their execution.
 
-## Integers overflow
+## Integer overflows
 
-Whenever an arithmetic operation is made on integer values, and the result is out of the possible number range, the integer overflow behavior is followed.
+Whenever an arithmetic operation is made on integer values, and the result is out of the possible number range, the result will simply be wrapped. This behavior is subject to change in the future.
 
 ## Operands
 
-Operands are arguments which instructions take, they can be a register, a literal value, or a memory reference.
+Operands are the arguments for instructions. They can be a register, a literal value, or a memory reference.
 
 ### Register operands
 
-The instruction gets the ID of the register to do it's operation on.
+The instruction is encoded with the ID of the register it will use. These do not occupy any space in memory, as there are separate instructions for each combination of registers.
 
 ### Literal values
 
@@ -25,21 +25,21 @@ A literal 16-bit value.
 ### Memory references
 
 A memory reference includes a register, and an offset.
-During the machine exection, the memory reference is parsed and converted into a literal value whenever the instruction is executed, the instruction behavior treats the memory reference as a literal value, and cannot know that it was a memory reference.
+During the machine execution, the memory reference is parsed and converted into a literal value whenever the instruction is executed, the instruction behavior treats the memory reference as a literal value, and cannot know that it was a memory reference.
 
 > **Only** the **first** operand of any instruction can be a memory reference.
 
 #### Single register memory references
 
-It's made of a register, and a literal offset in range `[-4096, 4096]` (12-bits signed).
+These are composed of a register and a literal offset in the range `[-4096, 4096]` (12-bits signed).
 
-The reference is replaced by the value of the register summed with the offset, 16-bit integer overflow behavior can happen here.
+The address reference is replaced by the value of the register summed with the offset. 16-bit integer overflow behavior can happen here.
 
 #### 2 registers memory references
 
-It's made of 2 registers, addition or subtraction sign between the registers, and a literal offset in range `[-128, 127]` (8-bit signed).
+These are composed of 2 registers, an addition or subtraction sign between the registers, and a literal offset in the range `[-128, 127]` (8-bit signed).
 
-The reference is replaced by the value of the first register, added to/substracted from the second register, then summed with the offset, during the 2 operations 16-bit integer overflow can happen.
+The address reference is replaced by the value of the first register, added to/subtracted from the second register, then summed with the offset, during the two operations a 16-bit integer overflow can occur.
 
 ## Operands by their usage
 
@@ -47,23 +47,23 @@ Operands are used in different ways by the instructions:
 
 ### Destination operands
 
-- **If register**: The instruction does it's operation on the register. For example the `ADD` instruction, it would add to the register value.
+- **If register**: The instruction does its operation on the register. For example, the `ADD` instruction adds to the value in the register.
 
-- **If literal value or memory reference**: The instruction does it's operation on the memory address specified by the literal value.
+- **If literal value or memory reference**: The instruction does its operation on the value at the memory address specified by the literal value.
 
 ### Source operands
 
-- **If register**: The value of the register is used by the instruction.
+- **If register**: The value in the register is used by the instruction.
 
-- **If literal value or memory reference**: The literal value is used by the instruction, the memory is not accessed in this situation.
+- **If literal value or memory reference**: The literal value is used by the instruction. A specific address is not accessed in this situation.
 
 ### Address operands
 
 The operand in this case specifies a memory address.
 
-- **If regsiter**: The memory address is the one stored inside the register.
+- **If register**: The memory address will be the value inside the register.
 
-- **If literal value or memory reference**: The memory address is the literal value.
+- **If literal value or memory reference**: The memory address will be the literal value.
 
 ## Instructions behaviors
 
@@ -108,7 +108,7 @@ The operand in this case specifies a memory address.
 | JE | address | - | Jump if equal (`destination == source`) (`T == 0`) |
 | JNE | address | - | Jump if not equal (`destination != source`) (`T != 0`) |
 
-### Transfare instructions
+### Transfer instructions
 
 | Instruction name | First operand type | Second operand type | Behavior |
 | ---------------- | ------------------ | ------------------- | -------- |
@@ -120,17 +120,17 @@ The operand in this case specifies a memory address.
 
 | Instruction name | First operand type | Second operand type | Behavior |
 | ---------------- | ------------------ | ------------------- | -------- |
-| PUSH | source | - | Adds the value of `source` to the stack, and increases `SP` by 1 |
-| POP | destination | - | Decreases `SP` by 1, and sets `destination` to the value poped from the stack |
-| CALL | address | - | Adds a return address to the stack, and jumps to `address` |
-| RET | - | - | Pops the return address from the stack, and jumps to it |
-| VPUSH | source | - | Adds the value of `source` to the **v**stack, and increases `VP` by 1 |
-| VPOP | destination | - | Decreases `VP` by 1, and sets `destination` to the value poped from the **v**stack |
+| PUSH | source | - | Adds the value of `source` to the address in `SP`, and increments `SP` |
+| POP | destination | - | Decrements `SP` and then sets `destination` to the value at the address that is now in `SP` |
+| CALL | address | - | `PUSH`es the value of `PP`, and jumps to `address` |
+| RET | - | - | `POP`s an address, and jumps to it. The address is discarded. |
+| VPUSH | source | - | Adds the value of `source` to the address in `VP`, and increments `VP` |
+| VPOP | destination | - | Decrements `VP` and then sets `destination` to the value at the address that is now in `VP` |
 
 ### Miscellaneous instructions
 
 | Instruction name | First operand type | Second operand type | Behavior |
 | ---------------- | ------------------ | ------------------- | -------- |
-| NOP | - | - | Does nothing, wasting the cycle for good. |
+| NOP | - | - | Does nothing except let the `PP` increment. |
 | HALT | - | - | Halts the machine. |
 | EXTI | source | - | Selects the active machine extension, `0` for no extension. |
