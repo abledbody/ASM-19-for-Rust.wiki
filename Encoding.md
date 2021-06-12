@@ -1,6 +1,6 @@
 # ASM-19 Instructions Encoding
 
-The instructions in the ASM-19 machine are stored with a specific binary format inside the machine's 64KiB memory.
+The instructions in an ASM-19 machine are stored with a specific binary format inside the machine's 64KiB memory.
 
 > Please remember that ASM-19's memory has the width of 16-bits, unlike most computers memories. This means a byte contains twice the number of bits as compared to a typical machine.
 
