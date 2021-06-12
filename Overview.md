@@ -1,10 +1,10 @@
-# ASM-19 Instruction Set Architect
+# ASM-19 Instruction Set Architecture
 
 - 16-bit Architecture
-- Made for memories with 16-bit width
-- Supports memories up to 128KB (~64K Addresses)
+- Made for memories with a 16-bit width
+- 64KiBs of byte-addressable memory (128Kib of information.)
 - Designed to be used by programmers and embedded in games
-- Not tied to the real processors limitations, instead it takes advantage of it's virtual existance
+- Not tied to the real processors limitations, instead it takes advantage of it's virtual implementation
 - Each instruction takes a specific number of operands
 - Encoding for 66,536 operands. 1,773 operands used by the standard instruction set
 
@@ -25,7 +25,7 @@ ASM-19 has 8 registers, each can store a 16-bit value.
 
 ## Instructions Set Overview (34 Instructions)
 
-ASM-19 has a standard instruction set of 34 instructions, which uses 1,773 opcodes.
+ASM-19 has a standard instruction set of 34 unique instructions, which span 1,773 opcodes.
 
 ### Arithmetic Instructions
 
@@ -66,12 +66,12 @@ ASM-19 has a standard instruction set of 34 instructions, which uses 1,773 opcod
 | JNE | 1 | Jump if not equal |
 | JMP | 1 | Unconditional jump |
 
-### Transfare Insturctions
+### Transfer Instructions
 
 | Instruction name | Number of operands | Short description |
 |:---------------- |:------------------:|:----------------- |
-| SET | 2 | Set a literal value or the value of a register to a register or a memory location |
-| GET | 2 | Get a value from memory into a register or other memory location |
+| SET | 2 | Copy a literal value or the value of a register to a register or a memory location |
+| GET | 2 | Get a value from memory and copy it into a register or other memory location |
 | SWAP | 2 | Swap the values of either 2 registers, 2 memory locations, or a register and a memory location |
 
 ### Stack Instructions
@@ -80,8 +80,8 @@ ASM-19 has a standard instruction set of 34 instructions, which uses 1,773 opcod
 |:---------------- |:------------------:|:----------------- |
 | PUSH | 1 | Push a value to the stack |
 | POP | 1 | Pop a value from the stack |
-| CALL | 1 | Jump and store the push the return location to the stack |
-| RET | 0 | Pop the return location from the stack and jump to it |
+| CALL | 1 | Jump to an address and push prior address to the stack |
+| RET | 0 | Pop a return address from the stack and jump to it |
 | VPUSH | 1 | Push a value to the Vstack |
 | VPOP | 1 | Pop a value from the Vstack |
 
