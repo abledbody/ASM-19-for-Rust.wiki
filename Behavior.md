@@ -2,7 +2,7 @@
 
 The ASM-19 machine reads binary encoded instructions from memory.
 
-During each clock cycle the instruction at the location stored in the `PP` register is executed.
+During each clock cycle the instruction at the address stored in the `PP` register is executed.
 
 All instructions (except `JMP, CALL, JG, JNG, JL, JNL, JE, JNE`) increase the `PP` register by the length of the instruction after their execution.
 
