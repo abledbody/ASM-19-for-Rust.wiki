@@ -1,6 +1,6 @@
 # ASM-19 Machine Behavior
 
-The ASM-19 machine reads binary encoded instructions from memory.
+The ASM-19 processor reads binary encoded instructions from memory.
 
 During each clock cycle the instruction at the address stored in the `PP` register is executed.
 
