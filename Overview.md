@@ -80,7 +80,7 @@ ASM-19 has a standard instruction set of 34 unique instructions, which span 1,77
 |:---------------- |:------------------:|:----------------- |
 | PUSH | 1 | Push a value to the stack |
 | POP | 1 | Pop a value from the stack |
-| CALL | 1 | Jump to an address and push prior address to the stack |
+| CALL | 1 | Push current address to the stack and jump to new address |
 | RET | 0 | Pop an address from the stack and jump to it |
 | VPUSH | 1 | Push a value to the Vstack |
 | VPOP | 1 | Pop a value from the Vstack |
