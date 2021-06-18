@@ -31,3 +31,14 @@ The a19 format also supports 4 additional keywords that let you encode data into
 Identifiers are constant values that get replaced with a literal number at assembly time, and can be any string of letters, numbers, underscores, and periods, that does not start with a number.
 
 There are two ways to define an identifier: Using ```CONST```, which defines the value directly, and using ```MARK```, which defines the value by the address of the next instruction or piece of data. Values of ```MARK```ed identifiers can only be known at assembly-time, as they can change based on context.
+
+## Standards
+These are merely formatting suggestions, and are not enforced by the assembler.
+* Keywords, registers, and hexadecimal numbers are written in ```UPPERCASE```
+* Constants are written in ```SCREAMING_SNAKE_CASE```
+* Markers for executable instructions are written in ```Camel_Snake_Case```
+* Markers for different points in the same function are written as the function, followed by the sub-function, separated by a period, like so: ```Check_Bucket.Is_Full```
+* Markers for data are written in ```snake_case```
+* Markers for related points of data are written as the group's name, followed by the specific data's name, like so: ```player_pos.x```
+* Each line should consist of a single instruction, with each operand separated by tabs.
+* After each ```MARK```, an extra tab should be added before each instruction, until the set of instructions relating to the ```MARK``` is finished.
