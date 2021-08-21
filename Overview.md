@@ -2,11 +2,11 @@
 
 - 16-bit Architecture
 - Made for memories with a 16-bit width
-- 64KiBs of byte-addressable memory (128Kib of information.)
+- 64KiBs of byte-addressable memory (128Kib of information)
 - Designed to be used by programmers and embedded in games
-- Not tied to the real processors limitations, instead it takes advantage of it's virtual implementation
+- Not tied to a real processor's limitations
 - Each instruction takes a specific number of operands
-- Encoding for 66,536 operands. 1,773 operands used by the standard instruction set
+- Encoding for 66,536 instructions. 1,773 instructions used by the standard instruction set
 
 ## Registers (8 Registers)
 
