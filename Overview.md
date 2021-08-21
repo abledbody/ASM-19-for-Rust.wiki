@@ -14,9 +14,9 @@ ASM-19 has 8 registers, each can store a 16-bit value.
 
 | Register identifier | Register name | Register propose |
 |:------------------- |:------------- |:---------------- |
-| A | A | General propose register |
-| B | B | General propose register |
-| C | C | General propose register |
+| A | A | General purpose register |
+| B | B | General purpose register |
+| C | C | General purpose register |
 | T | Test | Used by `CMP, JG, JNG, JL, JNL, JE, JNE` instructions |
 | SP | Stack pointer | Points to the location where a new stack element would be added |
 | VP | Values stack pointer | Points to the location where a new VStack element would be added |
