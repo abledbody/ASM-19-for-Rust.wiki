@@ -2,7 +2,7 @@
 
 - 16-bit Architecture
 - Made for memories with a 16-bit width
-- 64KiBs of byte-addressable memory (128Kib of information)
+- 64KiBs of byte-addressable memory (512Kib of information)
 - Designed to be used by programmers and embedded in games
 - Not tied to a real processor's limitations
 - Each instruction takes a specific number of operands
